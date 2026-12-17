@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Navbar } from '../../components/landing/Navbar';
 import { apiRequest } from '../../lib/apiClient';
+import NearbyMap from '../../components/shops/NearbyMap';
 import {
   Compass,
   MapPin,
@@ -232,53 +233,9 @@ export default function ShopsPage() {
               )}
             </div>
 
-            {/* Radar Mini-HUD Display with Map Pins */}
+            {/* Nearby shops map */}
             <div className="hidden lg:flex flex-col items-center justify-center p-6 rounded-2xl bg-black/70 border border-robo-neon/30 relative w-72 h-72 overflow-hidden shadow-neon-subtle">
-              {/* Concentric distance rings (5km, 10km, 25km, 50km) */}
-              <div className="absolute inset-4 rounded-full border border-robo-neon/20" />
-              <div className="absolute inset-12 rounded-full border border-robo-neon/30" />
-              <div className="absolute inset-20 rounded-full border border-robo-teal/30" />
-              <div className="absolute inset-28 rounded-full border border-robo-neon/40" />
-
-              {/* Crosshair axes */}
-              <div className="absolute inset-x-0 top-1/2 h-[1px] bg-robo-neon/20" />
-              <div className="absolute inset-y-0 left-1/2 w-[1px] bg-robo-neon/20" />
-
-              {/* Center User Blip */}
-              <div className="relative z-10 w-3.5 h-3.5 bg-[#7FE7D6] rounded-full shadow-lg shadow-[#7FE7D6]/50 animate-pulse" title="Your Location" />
-
-              {/* Plotted Shop Blips on Radar */}
-              {shops.slice(0, 8).map((shop, idx) => {
-                const angle = (idx * 45 * Math.PI) / 180;
-                const distRatio = Math.min(1.0, shop.distanceKm / (radiusKm || 25));
-                const radiusPx = 25 + distRatio * 85;
-                const x = Math.cos(angle) * radiusPx;
-                const y = Math.sin(angle) * radiusPx;
-
-                return (
-                  <div
-                    key={shop.id}
-                    className="absolute z-20 w-3 h-3 rounded-full bg-[#39FF6A] border border-black shadow-md shadow-[#39FF6A]/60 cursor-pointer hover:scale-150 transition-transform"
-                    style={{
-                      transform: `translate(${x}px, ${y}px)`,
-                    }}
-                    title={`${shop.name} (${shop.distanceKm} km)`}
-                  />
-                );
-              })}
-
-              {/* Scanning sweep */}
-              <div
-                className="absolute inset-0 origin-center bg-gradient-to-tr from-robo-neon/25 to-transparent pointer-events-none"
-                style={{
-                  clipPath: 'polygon(50% 50%, 100% 0, 100% 50%)',
-                  animation: 'spin 4s linear infinite',
-                }}
-              />
-
-              <div className="absolute bottom-2 text-[10px] font-mono text-robo-neon tracking-widest">
-                POSTGIS RADAR // {shops.length} SHOPS
-              </div>
+              <NearbyMap shops={shops} />
             </div>
           </div>
 

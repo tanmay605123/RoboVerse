@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { app } from '../src/app';
+import { TEST_PASSWORDS } from './testFixtures';
 
 describe('Phase 5: Hackathons Hub, Component Shops & TechSavyyy Store API', () => {
   let authToken: string;
@@ -11,7 +12,7 @@ describe('Phase 5: Hackathons Hub, Component Shops & TechSavyyy Store API', () =
       .send({
         fullName: 'Phase5 Student',
         email: `phase5_student_${Date.now()}@example.com`,
-        password: 'Password@123',
+        password: TEST_PASSWORDS.student,
         mobileNumber: `+919876${Math.floor(100000 + Math.random() * 900000)}`,
         dateOfBirth: '2004-02-10',
         institutionType: 'college',

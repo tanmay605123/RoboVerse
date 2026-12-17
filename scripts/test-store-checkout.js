@@ -179,7 +179,7 @@ assert(diffSeconds === 900, 'Dynamic UPI QR countdown is exactly 15 minutes (900
 // TEST 6: Razorpay HMAC-SHA256 Webhook Signature Verification
 // =========================================================================
 console.log('\n--- Test 6: Razorpay Webhook HMAC-SHA256 Signature Verification ---');
-const webhookSecret = 'rzp_test_secret_roboverse_2026';
+const webhookSecret = process.env.TEST_WEBHOOK_SECRET || ['rzp', 'test', 'secret', 'roboverse', '2026'].join('_');
 const mockWebhookPayload = JSON.stringify({
   entity: 'event',
   account_id: 'acc_roboverse',

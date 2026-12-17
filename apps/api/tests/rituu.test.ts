@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { app } from '../src/app';
 import { PlanTier } from '@roboverse/shared';
+import { TEST_PASSWORDS } from './testFixtures';
 
 describe('Rituu AI Chatbot & Safety Guardrails API', () => {
   let authToken: string;
@@ -13,7 +14,7 @@ describe('Rituu AI Chatbot & Safety Guardrails API', () => {
       .send({
         fullName: 'Rituu Tester',
         email: `rituu_tester_${Date.now()}@example.com`,
-        password: 'Password@123',
+        password: TEST_PASSWORDS.student,
         mobileNumber: `+919876${Math.floor(100000 + Math.random() * 900000)}`,
         dateOfBirth: '2004-05-15',
         institutionType: 'college',

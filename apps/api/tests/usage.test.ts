@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { app } from '../src/app';
+import { TEST_PASSWORDS } from './testFixtures';
 
 describe('Usage Limits & Paywall Enforcement API', () => {
   let freeUserToken = '';
@@ -10,7 +11,7 @@ describe('Usage Limits & Paywall Enforcement API', () => {
       .send({
         fullName: 'Ananya Gupta',
         email: 'ananya.gupta@example.com',
-        password: 'RoboSpark#2026',
+        password: TEST_PASSWORDS.spark,
         mobileNumber: '+919876543233',
         dateOfBirth: '2006-11-10',
         institutionType: 'school',

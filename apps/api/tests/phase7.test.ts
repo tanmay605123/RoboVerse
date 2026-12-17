@@ -2,6 +2,7 @@ import request from 'supertest';
 import { app } from '../src/app';
 import { inMemoryDb } from '../src/lib/db';
 import { UserRole } from '@roboverse/shared';
+import { TEST_PASSWORDS } from './testFixtures';
 
 describe('Phase 7: Admin Control Center, Live Pricing Editor & Telemetry API', () => {
   let adminToken: string;
@@ -15,7 +16,7 @@ describe('Phase 7: Admin Control Center, Live Pricing Editor & Telemetry API', (
       .send({
         fullName: 'Phase 7 Regular Student',
         email: `student_phase7_${Date.now()}@example.com`,
-        password: 'Password@123',
+        password: TEST_PASSWORDS.student,
         mobileNumber: `+919876${Math.floor(100000 + Math.random() * 900000)}`,
         dateOfBirth: '2003-05-15',
         institutionType: 'college',
@@ -37,7 +38,7 @@ describe('Phase 7: Admin Control Center, Live Pricing Editor & Telemetry API', (
       .send({
         fullName: 'Super Admin Engineer',
         email: `admin_phase7_${Date.now()}@example.com`,
-        password: 'AdminPassword@123',
+        password: TEST_PASSWORDS.admin,
         mobileNumber: `+919876${Math.floor(100000 + Math.random() * 900000)}`,
         dateOfBirth: '1995-01-01',
         institutionType: 'college',
@@ -62,7 +63,7 @@ describe('Phase 7: Admin Control Center, Live Pricing Editor & Telemetry API', (
       .post('/api/v1/auth/login')
       .send({
         identifier: adminUser.email,
-        password: 'AdminPassword@123',
+        password: TEST_PASSWORDS.admin,
       });
 
     expect(loginRes.status).toBe(200);

@@ -3,6 +3,7 @@ import { app } from '../src/app';
 import { inMemoryDb } from '../src/lib/db';
 import { UserRole, PlanTier, BillingCycle } from '@roboverse/shared';
 import { getPostgresHealthStatus } from '../src/lib/postgres';
+import { TEST_PASSWORDS } from './testFixtures';
 
 describe('Phase 1: Production Server Skeleton, Auth, Role-Based Redirect, 2FA Admin, Dynamic UPI QR & Plans', () => {
   let studentToken: string;
@@ -18,7 +19,7 @@ describe('Phase 1: Production Server Skeleton, Auth, Role-Based Redirect, 2FA Ad
       .send({
         fullName: 'Aarav Sharma',
         email: `aarav_p1_${Date.now()}@example.com`,
-        password: 'Password@123',
+        password: TEST_PASSWORDS.student,
         mobileNumber: `+919871${Math.floor(100000 + Math.random() * 900000)}`,
         dateOfBirth: '2004-08-12',
         institutionType: 'college',
@@ -43,7 +44,7 @@ describe('Phase 1: Production Server Skeleton, Auth, Role-Based Redirect, 2FA Ad
       .send({
         fullName: 'Vikramaditya Admin',
         email: adminEmail,
-        password: 'AdminPassword@123',
+        password: TEST_PASSWORDS.admin,
         mobileNumber: `+919872${Math.floor(100000 + Math.random() * 900000)}`,
         dateOfBirth: '1992-04-10',
         institutionType: 'university',
@@ -69,7 +70,7 @@ describe('Phase 1: Production Server Skeleton, Auth, Role-Based Redirect, 2FA Ad
       .post('/api/v1/auth/login')
       .send({
         identifier: adminEmail,
-        password: 'AdminPassword@123',
+        password: TEST_PASSWORDS.admin,
       });
 
     expect(loginRes.status).toBe(200);
@@ -125,7 +126,7 @@ describe('Phase 1: Production Server Skeleton, Auth, Role-Based Redirect, 2FA Ad
         .send({
           fullName: 'Minor Student',
           email: `minor_${Date.now()}@example.com`,
-          password: 'Password@123',
+          password: TEST_PASSWORDS.student,
           mobileNumber: `+919873${Math.floor(100000 + Math.random() * 900000)}`,
           dateOfBirth: '2012-01-01', // 14 years old
           institutionType: 'school',
@@ -152,7 +153,7 @@ describe('Phase 1: Production Server Skeleton, Auth, Role-Based Redirect, 2FA Ad
         .post('/api/v1/auth/login')
         .send({
           identifier: user.email,
-          password: 'Password@123',
+          password: TEST_PASSWORDS.student,
         });
 
       expect(res.status).toBe(200);
@@ -165,7 +166,7 @@ describe('Phase 1: Production Server Skeleton, Auth, Role-Based Redirect, 2FA Ad
         .post('/api/v1/auth/login')
         .send({
           identifier: admin.email,
-          password: 'AdminPassword@123',
+          password: TEST_PASSWORDS.admin,
         });
 
       expect(res.status).toBe(200);
@@ -197,7 +198,7 @@ describe('Phase 1: Production Server Skeleton, Auth, Role-Based Redirect, 2FA Ad
         .post('/api/v1/admin/auth/login')
         .send({
           email: student.email,
-          password: 'Password@123',
+          password: TEST_PASSWORDS.student,
         });
 
       expect(res.status).toBe(401);
@@ -210,7 +211,7 @@ describe('Phase 1: Production Server Skeleton, Auth, Role-Based Redirect, 2FA Ad
         .post('/api/v1/admin/auth/login')
         .send({
           email: admin.email,
-          password: 'AdminPassword@123',
+          password: TEST_PASSWORDS.admin,
         });
 
       expect(res.status).toBe(200);

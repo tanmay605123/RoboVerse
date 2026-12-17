@@ -48,11 +48,17 @@ scripts/        Project QA and utility scripts
 - Docker and Supabase CLI for running the local Supabase stack (optional)
 - PostgreSQL and Redis for API/worker features
 
-## Get started
+## Installation
+
+Install workspace dependencies from the repository root:
 
 ```bash
 npm install
 ```
+
+Copy `.env.example` to `.env` (and configure `apps/api/.env` or `apps/web/.env.local` as needed for your environment).
+
+## Usage
 
 Start the web app:
 

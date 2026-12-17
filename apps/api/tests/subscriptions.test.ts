@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { app } from '../src/app';
+import { TEST_PASSWORDS } from './testFixtures';
 
 describe('Razorpay Subscriptions & GST Invoicing API', () => {
   let authToken = '';
@@ -11,7 +12,7 @@ describe('Razorpay Subscriptions & GST Invoicing API', () => {
       .send({
         fullName: 'Rohan Deshmukh',
         email: 'rohan.deshmukh@example.com',
-        password: 'RoboSpark#2026',
+        password: TEST_PASSWORDS.spark,
         mobileNumber: '+919876543222',
         dateOfBirth: '2004-09-20',
         institutionType: 'college',

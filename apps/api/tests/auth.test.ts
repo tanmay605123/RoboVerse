@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { app } from '../src/app';
+import { TEST_PASSWORDS } from './testFixtures';
 
 describe('Auth & Student ID API', () => {
   let createdUserToken = '';
@@ -11,7 +12,7 @@ describe('Auth & Student ID API', () => {
       .send({
         fullName: 'Young Builder',
         email: 'young@example.com',
-        password: 'Password#2026',
+        password: TEST_PASSWORDS.minor,
         mobileNumber: '+919876543299',
         dateOfBirth: '2012-01-01', // age 14
         parentalConsentGiven: false,
@@ -35,7 +36,7 @@ describe('Auth & Student ID API', () => {
       .send({
         fullName: 'Tanmay Sharma',
         email: 'tanmay.sharma@example.com',
-        password: 'RoboSpark#2026',
+        password: TEST_PASSWORDS.spark,
         mobileNumber: '+919876543211',
         dateOfBirth: '2005-04-12',
         institutionType: 'college',
@@ -62,7 +63,7 @@ describe('Auth & Student ID API', () => {
       .post('/api/v1/auth/login')
       .send({
         identifier: 'tanmay.sharma@example.com',
-        password: 'RoboSpark#2026',
+        password: TEST_PASSWORDS.spark,
       });
 
     expect(res.status).toBe(200);
@@ -75,7 +76,7 @@ describe('Auth & Student ID API', () => {
       .post('/api/v1/auth/login')
       .send({
         identifier: generatedStudentId,
-        password: 'RoboSpark#2026',
+        password: TEST_PASSWORDS.spark,
       });
 
     expect(res.status).toBe(200);
